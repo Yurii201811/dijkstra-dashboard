@@ -12,13 +12,9 @@
 
 Build a weighted graph and watch Dijkstra, BFS, Bellman–Ford, or A* find a path through it. Step forward or backward, or drag the timeline to see how the distance table, highlighted pseudocode, and narration change with each decision.
 
-## Screenshots
+## Demo
 
-| Neon Dark | Midnight | Paper Light |
-|-----------|----------|-------------|
-| ![Dijkstra Path Visualizer running in the Neon Dark theme](img/theme-neon.png) | ![The visualizer in the Midnight theme](img/theme-midnight.png) | ![The visualizer in the colorblind-safe Paper Light theme](img/theme-paper.png) |
-
-![The Algorithm Inspector mid-run: distance table, pseudocode with the current line highlighted, and step-by-step narration](img/inspector-midrun.png)
+![Dijkstra playing in Neon Dark with live distances and highlighted pseudocode, followed by timeline scrubbing, Theme Studio, BFS, a layout change, and the Classroom theme](img/visualizer-walkthrough.gif)
 
 ## Quick start
 
@@ -43,6 +39,16 @@ pytest
 ```
 
 For a runtime-only install, use `python -m pip install -e .`. The installed app runs as `dijkstra-ui` or `python -m dijkstra_dashboard`. From a source checkout you can also install [requirements.txt](requirements.txt) with `python -m pip install -r requirements.txt` and run `python main.py`. PyQt6 6.4 or later is the only runtime dependency.
+
+## Screenshots
+
+| Neon Dark | Algorithm Inspector |
+| :---: | :---: |
+| [![Visualizer in the Neon Dark theme](img/theme-neon.png)](img/theme-neon.png) | [![Algorithm Inspector mid-run with the distance table, highlighted pseudocode, and narration](img/inspector-midrun.png)](img/inspector-midrun.png) |
+
+| Midnight | Paper Light |
+| :---: | :---: |
+| [![Visualizer in the Midnight theme](img/theme-midnight.png)](img/theme-midnight.png) | [![Visualizer in the colorblind-safe Paper Light theme](img/theme-paper.png)](img/theme-paper.png) |
 
 ## Documentation
 
