@@ -63,12 +63,13 @@ class AStarAlgorithm(PathfindingAlgorithm):
         ratios: list[float] = []
         for start, end, weight in graph.get_edges():
             length = self._euclid(graph, start, end)
-            if length > 1e-9:
+            if length > 0:
                 ratios.append(weight / length)
         if not ratios:
             return 0.0
         scale = min(ratios)
-        if scale < 0:
+        # Tiny lengths can overflow every ratio. An infinite scale makes h(target) NaN.
+        if scale < 0 or not math.isfinite(scale):
             return 0.0
         return scale
 

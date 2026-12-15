@@ -51,6 +51,36 @@ def test_astar_optimal_on_positioned_graph(positioned_graph):
     assert (steps[-1].get("payload") or {}).get("heuristic_scale") == 1.0
 
 
+@pytest.mark.parametrize("unit", [1e-9, 1.0])
+@pytest.mark.parametrize("last_weight", [0.0, 0.01])
+def test_astar_optimal_when_coordinates_are_rescaled(unit, last_weight):
+    g = Graph(directed=True)
+    g.add_node("S", x=0)
+    g.add_node("A", x=1.5 * unit)
+    g.add_node("T", x=2 * unit)
+    g.add_edge("S", "A", 1)
+    g.add_edge("A", "T", last_weight)
+    g.add_edge("S", "T", 1.1)
+
+    params = {"start": "S", "target": "T"}
+    astar = AStarAlgorithm().solve(g, params)
+    dij = DijkstraAlgorithm().solve(g, params)
+
+    assert astar.path == dij.path == ["S", "A", "T"]
+    assert astar.distance == dij.distance == 1 + last_weight
+
+
+def test_astar_falls_back_to_zero_when_weight_length_ratio_overflows():
+    g = Graph()
+    g.add_node("S", x=0)
+    g.add_node("T", x=1e-310)
+    g.add_edge("S", "T", 1)
+
+    steps = list(AStarAlgorithm().iter_steps(g, {"start": "S", "target": "T"}))
+    assert steps[-1]["payload"]["heuristic_scale"] == 0.0
+    assert steps[-1]["new_distance"] == 1
+
+
 def test_astar_visit_payloads_carry_h_and_f(positioned_graph):
     steps = list(AStarAlgorithm().iter_steps(positioned_graph, {"start": "A", "target": "C"}))
     visits = [s for s in steps if s["kind"] == "visit"]

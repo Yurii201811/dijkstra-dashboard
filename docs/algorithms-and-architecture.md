@@ -17,7 +17,7 @@ The four algorithms run on the same graph and emit steps that the inspector can 
 
 **Bellman–Ford** relaxes every edge for up to `|V| − 1` passes, where `|V|` is the number of nodes. It processes undirected edges in both directions and stops early if a pass changes nothing. If an edge from a reachable node can still improve in the final check, the app reports a negative cycle.
 
-**A\*** orders nodes by `f = g + h`. Here `g` is the known cost from the start, and `h` is the straight-line distance to the target multiplied by a scale factor. The implementation takes the smallest ratio of weight to geometric length among edges with nonzero length. The scaled distance gives a consistent lower bound on remaining cost, so A\* returns an optimal path and can settle fewer nodes. A zero scale removes the geometric guidance.
+**A\*** orders nodes by `f = g + h`. Here `g` is the known cost from the start, and `h` is the straight-line distance to the target multiplied by a scale factor. The implementation takes the smallest ratio of weight to geometric length among edges with nonzero length. The scaled distance gives a consistent lower bound on remaining cost, so A\* returns an optimal path and can settle fewer nodes. If all edges have zero length or every ratio overflows, A\* uses a scale of zero and searches without geometric guidance.
 
 ## Architecture
 
